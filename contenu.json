@@ -2,36 +2,40 @@
  "version": 1,
  "plan": {
   "name": "bistrot-test-a",
-  "design": "Chez Augustine se découvre comme une carte de bistrot que l’on déplie sur une table près de la fenêtre.\nLe bois patiné, le papier plié, les verres à pied, le geste du service et les reflets du zinc inspirent la composition.\nLes titres lie-de-vin côtoient des photographies en arche, dans une lumière douce de fin d’après-midi.\nLe ton est celui d’une invitation à déjeuner dans le 14e, chaleureux et sans cérémonie.",
+  "design": "Débogage seulement, sans refonte : garder à l'identique la mise en page, les textes, les photos, les couleurs, les polices, les liens et les effets actuels. Seul défaut à corriger : l'ancienne galerie « Un après-midi au bistrot » ne doit plus apparaître sur l'accueil.",
   "pages": [
    {
     "file": "index.html",
     "title": "Accueil",
-    "purpose": "Une promenade visuelle en huit temps présente Chez Augustine et son quartier à travers une ouverture photographique en arche, une invitation à table, un détail de couvert, la carte à déplier, un interlude autour du zinc, une entrée vers l’histoire, une évocation du 14e et une invitation à réserver, "
+    "purpose": "Recopier l'existant à l'identique, avec ses cinq blocs dans cet ordre : entrée « ouvre » sur le zinc, carte avec la photo du couvert, phrase « Entre voisins ou de passage », histoire avec la photo du carnet, appel à réserver. Ne pas remettre la galerie « Un après-midi au bistrot »."
    },
    {
     "file": "carte.html",
     "title": "La carte",
-    "purpose": "Une carte de bistrot en double page, adaptée en feuillet vertical sur téléphone, rassemble les rubriques culinaires avec des intitulés et des prix alignés, en distinguant clairement tout exemple de maquette des plats et tarifs réels non communiqués."
+    "purpose": "Conserver la page actuelle sans changement : mêmes blocs, textes, exemples de plats et photos."
    },
    {
     "file": "notre-histoire.html",
     "title": "Notre histoire",
-    "purpose": "Un récit en chapitres alterne grandes photographies d’ambiance et courts textes sur le petit bistrot parisien et son ancrage dans le 14e, sans inventer de fondateur, de date ni de tradition familiale."
+    "purpose": "Conserver la page actuelle sans changement : mêmes blocs, textes et photos."
    },
    {
     "file": "infos-reservation.html",
     "title": "Infos et réservation",
-    "purpose": "Un carnet de réservation réunit les informations pratiques disponibles et un formulaire de demande de table avec date souhaitée, heure, nombre de convives et coordonnées, sans présenter de créneaux comme disponibles ni promettre une confirmation immédiate."
+    "purpose": "Conserver la page actuelle sans changement : mêmes informations, textes, photos et formulaire."
    }
   ],
-  "backend": "contact-form",
+  "backend": "",
   "direction": "editorial",
   "accent": "",
-  "audience": "Le public supposé est composé d’habitants du 14e, de personnes travaillant dans le quartier et de visiteurs de passage. Leur premier réflexe supposé est de consulter la carte avant de choisir une table. L’incertitude sur les prix, l’ambiance et les disponibilités constitue un frein supposé. La carte et la réservation doivent donc être accessibles dès l’arrivée, tandis que l’histoire du bistrot accompagne les visiteurs plus curieux.",
-  "palette": {},
-  "signature": "arche",
-  "experience": "Le visiteur touche la couverture portant la mention « Ouvrir la carte » et découvre le menu dans un mouvement de papier déplié, avec un accès direct à la réservation. Ce même geste ouvre les chapitres de l’histoire et les détails pratiques, sans animation obligatoire ni obstacle à la lecture.",
+  "audience": "Supposé : une personne du 14e ou de passage qui choisit où déjeuner. Elle cherche d'abord la carte et l'ambiance. L'absence de vraie carte et la réservation à confirmer peuvent la freiner (supposé). L'offre à mettre en avant est le déjeuner, avec la réservation d'une table.",
+  "palette": {
+   "accent": "#7A1F3D",
+   "clair": "#F4F5F0",
+   "neutre": "#CDD2C4"
+  },
+  "signature": "marge",
+  "experience": "En arrivant, le visiteur voit le zinc et « pousse la porte », ce qui le mène à la carte. Ce comportement existe déjà et reste inchangé.",
   "identite": {
    "nom": "Chez Augustine",
    "nom_court": "Chez Augustine",
@@ -39,15 +43,20 @@
     "texte": "Réserver une table",
     "lien": "infos-reservation.html"
    },
-   "maquette": true,
+   "liens": [
+    {
+     "texte": "Photos : Pixabay",
+     "lien": "https://pixabay.com"
+    }
+   ],
    "bouton": "volet"
   }
  },
  "blocs": {
   "index.html": {
    "file": "index.html",
-   "titre": "Chez Augustine — Petit bistrot à Paris 14e",
-   "description": "Découvrez Chez Augustine, petit bistrot parisien dans le 14e arrondissement. Feuilletez la carte, découvrez le quartier et préparez votre réservation.",
+   "titre": "Chez Augustine, bistrot parisien dans le 14e",
+   "description": "Chez Augustine, petit bistrot parisien dans le 14e : découvrez la carte, notre histoire et demandez une table pour votre prochain déjeuner.",
    "sections": [
     {
      "type": "ouverture",
@@ -70,8 +79,7 @@
        "nom": "Pousser la porte",
        "lien": "carte.html"
       }
-     ],
-     "piece": null
+     ]
     },
     {
      "type": "texte_photo",
@@ -81,13 +89,11 @@
      "action": {
       "texte": "Ouvrir la carte",
       "lien": "carte.html"
-     },
-     "piece": null
+     }
     },
     {
      "type": "manifeste",
-     "titre": "Entre voisins ou de passage",
-     "biblio": []
+     "titre": "Entre voisins ou de passage"
     },
     {
      "type": "texte_photo",
@@ -97,8 +103,7 @@
      "action": {
       "texte": "Lire notre histoire",
       "lien": "notre-histoire.html"
-     },
-     "piece": null
+     }
     },
     {
      "type": "appel",
@@ -113,14 +118,13 @@
   },
   "carte.html": {
    "file": "carte.html",
-   "titre": "La carte — Chez Augustine, Paris 14e",
-   "description": "Feuilletez une carte de bistrot présentée à titre d’exemple. Les plats et les tarifs de Chez Augustine restent à confirmer avant votre visite.",
+   "titre": "La carte | Chez Augustine",
+   "description": "La carte d’exemple de Chez Augustine, bistrot du 14e : entrées, plats, desserts et boissons, en attendant les plats et les prix du bistrot.",
    "sections": [
     {
      "type": "entete",
      "titre": "La carte",
      "texte": "Cette carte est un exemple de présentation. Les plats et les prix de Chez Augustine ne sont pas encore communiqués.",
-     "biblio": [],
      "photo": "couvert"
     },
     {
@@ -189,32 +193,31 @@
   },
   "notre-histoire.html": {
    "file": "notre-histoire.html",
-   "titre": "Notre histoire — Chez Augustine dans le 14e",
-   "description": "Découvrez l’esprit de Chez Augustine à travers une promenade dans le 14e arrondissement de Paris, de la rue à la table du bistrot.",
+   "titre": "Notre histoire | Chez Augustine",
+   "description": "L’histoire de Chez Augustine, bistrot du 14e à Paris : une table dans le quartier, quelques mots au zinc et le temps de rester encore un peu.",
    "sections": [
     {
      "type": "entete",
      "titre": "Notre histoire",
-     "texte": "Pour raconter Chez Augustine, commençons par une table, dans le 14e arrondissement de Paris.",
-     "photo": ""
+     "texte": "Pour raconter Chez Augustine, commençons par une table, dans le 14e arrondissement de Paris."
     },
     {
      "type": "chapitres",
      "elements": [
       {
-       "ancre": "quartier",
+       "ancre": "adresse",
        "titre": "Une adresse dans le 14e",
        "texte": "On peut traverser Paris pour retrouver quelqu’un. On peut aussi descendre de chez soi et se donner rendez-vous dans le quartier. Chez Augustine, on aime cette deuxième idée.",
        "photo": "couvert"
       },
       {
-       "ancre": "zinc",
+       "ancre": "bonjour",
        "titre": "Le temps d’un bonjour",
        "texte": "Le zinc a une place à part dans les bistrots parisiens. On y échange quelques mots, parfois avant même de retirer son manteau. C’est souvent là que le déjeuner commence.",
        "photo": "zinc"
       },
       {
-       "ancre": "table",
+       "ancre": "encore-un-peu",
        "titre": "On reste encore un peu",
        "texte": "On remplit le verre d’en face avant le sien. On rapproche une chaise pour mieux entendre.",
        "photo": "carnet"
@@ -223,8 +226,7 @@
     },
     {
      "type": "manifeste",
-     "titre": "Chez Augustine, dans le 14e",
-     "biblio": []
+     "titre": "Chez Augustine, dans le 14e"
     },
     {
      "type": "appel",
@@ -239,8 +241,8 @@
   },
   "infos-reservation.html": {
    "file": "infos-reservation.html",
-   "titre": "Infos et réservation · Chez Augustine",
-   "description": "Préparez votre demande de table chez Augustine, petit bistrot parisien du 14e, avec les informations utiles avant votre venue.",
+   "titre": "Infos et réservation | Chez Augustine",
+   "description": "Chez Augustine, petit bistrot dans le 14e : consultez les infos pratiques et envoyez une demande de table, à confirmer par l’équipe.",
    "sections": [
     {
      "type": "entete",
@@ -268,7 +270,7 @@
     {
      "type": "texte_photo",
      "titre": "Le carnet posé près du zinc",
-     "texte": "Notez la date, l’heure et le nombre de convives souhaités. Cette demande permet à l’équipe de vous répondre au mieux.\n\nElle ne vaut pas confirmation de table.",
+     "texte": "Notez la date, l’heure et le nombre de convives souhaités. Cette demande permet à l’équipe de vous répondre au mieux.\nElle ne vaut pas confirmation de table.",
      "photo": "carnet",
      "action": {
       "texte": "Voir la carte",
@@ -280,9 +282,18 @@
      "titre": "Demander une table",
      "texte": "Indiquez votre souhait de réservation et vos coordonnées. L’équipe reviendra vers vous après vérification.",
      "champs": [
-      "date souhaitée",
-      "heure souhaitée",
-      "nombre de convives",
+      {
+       "nom": "Date souhaitée",
+       "type": "date"
+      },
+      {
+       "nom": "Heure souhaitée",
+       "type": "texte"
+      },
+      {
+       "nom": "Nombre de convives",
+       "type": "texte"
+      },
       "nom",
       "email",
       "telephone",
@@ -330,21 +341,21 @@
   }
  },
  "photos": [
-  "images/table-fenetre.svg (850 x 1280) : Intimate Parisian bistro table beside a tall window, two empty wine glasses, folded white linen napkins, worn dark wooden tabletop, soft late afternoon daylight, authentic editorial film photography, no readable signage [banque Pixabay : Sklorg (Pixabay)]",
-  "images/carte-papier.svg (1280 x 908) : Overhead editorial still life of a blank folded textured paper menu on a vintage wooden French cafe table, silver fork, soft late afternoon window light, muted natural colors [banque Pixabay : ChrisFiedler (Pixabay)]",
-  "images/zinc.svg (1280 x 855) : Close detail of a traditional French bistro brushed zinc counter with stacked water glasses and soft window reflections, warm late afternoon natural light, analog editorial photography [banque Pixabay : jrydertr (Pixabay)]",
-  "images/couvert.svg (1280 x 853) : Close up of vintage silver cutlery on a folded white linen napkin beside a burgundy rimmed ceramic plate, dark wooden table, soft late afternoon daylight, shallow depth of field [banque Pixabay : TerriC (Pixabay)]",
-  "images/service.svg (1102 x 1280) : Cropped anonymous hands pouring water from a clear glass carafe into a tumbler at a French cafe table, gentle afternoon window light, candid editorial photography, no face [banque Pixabay : BreakDownPictures (Pixabay)]",
-  "images/quartier.svg (1280 x 853) : Quiet residential street in the 14th arrondissement of Paris near Montparnasse, limestone facades, trees and parked bicycles, soft late afternoon daylight, authentic neighborhood street photography, no prominent storefront [banque Pixabay : SSidde (Pixabay)]",
-  "images/chaises.svg (854 x 1280) : Close detail of traditional woven burgundy and beige Parisian cafe chairs in soft afternoon sunlight, atmospheric analog photography, tightly cropped composition [banque Pixabay : Marvols (Pixabay)]",
-  "images/carnet.svg (1280 x 837) : Open blank paper reservation notebook with a dark fountain pen on a worn wooden cafe counter, soft late afternoon natural light, understated editorial still life, no writing [banque Pixabay : freephotocc (Pixabay)]"
+  "images/carnet.svg (1280 x 837) : carnet",
+  "images/carte-papier.svg (1280 x 908) : carte papier",
+  "images/chaises.svg (854 x 1280) : chaises",
+  "images/couvert.svg (1280 x 853) : couvert",
+  "images/quartier.svg (1280 x 853) : quartier",
+  "images/service.svg (1102 x 1280) : service",
+  "images/table-fenetre.svg (850 x 1280) : table fenetre",
+  "images/zinc.svg (1280 x 855) : zinc"
  ],
  "articles": [],
  "pieces": {},
  "pages": {
-  "index.html": "dabdf96fbe9c55fb",
-  "carte.html": "27fbaec34a5c15ac",
-  "notre-histoire.html": "798db837669e1c44",
-  "infos-reservation.html": "8d03a80ee16ef44b"
+  "index.html": "12ceb43f119f45d2",
+  "carte.html": "d13e8ad2fdd2124c",
+  "notre-histoire.html": "06a209978c782df4",
+  "infos-reservation.html": "16d1d54963f13f45"
  }
 }
