@@ -1,0 +1,9 @@
+/* D'après Uiverse.io, kevkevkevin (bright-monkey-48), licence MIT. Couleurs, taille et mouvement réduit adaptés au kit. */
+.btn { --plein: var(--accent); --creux: var(--sur-accent); position: relative; z-index: 0; overflow: hidden; }
+.cta .btn { --plein: var(--sur-accent); --creux: var(--accent); }
+.btn { transition: color 0.4s ease; }
+.btn, .cta .btn { background: var(--creux); color: var(--plein); border: 2px solid var(--plein); border-radius: 99px; }
+.btn::after { content: ""; position: absolute; z-index: -1; top: -2px; bottom: -2px; left: -35%; width: 0; background: var(--plein); transform: skew(30deg); transform-origin: top left; transition: width 0.6s ease-in; }
+.btn:is(:hover, :focus-visible), .cta .btn:is(:hover, :focus-visible) { color: var(--creux); }
+.btn:is(:hover, :focus-visible)::after { width: 175%; }
+@media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn::after { transition: none; } }

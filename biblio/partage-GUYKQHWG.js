@@ -1,0 +1,1 @@
+import{g as t,z as o}from"./partage-6NG7HNMW.js";t();var d,c=e=>{d=o(e)?e:void 0},n=()=>{d=void 0},i={pointerdown:c,pointerup:n,pointercancel:n},s=e=>{for(let r in i)window[e](r,i[r],!0)};function p(){return typeof window>"u"?n:(s("addEventListener"),()=>{s("removeEventListener"),n()})}export{d as a,p as b};

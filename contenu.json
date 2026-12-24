@@ -1,0 +1,431 @@
+{
+ "version": 1,
+ "plan": {
+  "name": "bistrot-test-a",
+  "design": "Chez Augustine se découvre comme une carte de bistrot que l’on déplie sur une table près de la fenêtre.\nLe bois patiné, le papier plié, les verres à pied, le geste du service et les reflets du zinc inspirent la composition.\nLes titres lie-de-vin côtoient des photographies en arche, dans une lumière douce de fin d’après-midi.\nLe ton est celui d’une invitation à déjeuner dans le 14e, chaleureux et sans cérémonie.",
+  "pages": [
+   {
+    "file": "index.html",
+    "title": "Accueil",
+    "purpose": "Une promenade visuelle en huit temps présente Chez Augustine et son quartier à travers une ouverture photographique en arche, une invitation à table, un détail de couvert, la carte à déplier, un interlude autour du zinc, une entrée vers l’histoire, une évocation du 14e et une invitation à réserver, "
+   },
+   {
+    "file": "carte.html",
+    "title": "La carte",
+    "purpose": "Une carte de bistrot en double page, adaptée en feuillet vertical sur téléphone, rassemble les rubriques culinaires avec des intitulés et des prix alignés, en distinguant clairement tout exemple de maquette des plats et tarifs réels non communiqués."
+   },
+   {
+    "file": "notre-histoire.html",
+    "title": "Notre histoire",
+    "purpose": "Un récit en chapitres alterne grandes photographies d’ambiance et courts textes sur le petit bistrot parisien et son ancrage dans le 14e, sans inventer de fondateur, de date ni de tradition familiale."
+   },
+   {
+    "file": "infos-reservation.html",
+    "title": "Infos et réservation",
+    "purpose": "Un carnet de réservation réunit les informations pratiques disponibles et un formulaire de demande de table avec date souhaitée, heure, nombre de convives et coordonnées, sans présenter de créneaux comme disponibles ni promettre une confirmation immédiate."
+   }
+  ],
+  "backend": "contact-form",
+  "direction": "editorial",
+  "accent": "",
+  "audience": "Le public supposé est composé d’habitants du 14e, de personnes travaillant dans le quartier et de visiteurs de passage. Leur premier réflexe supposé est de consulter la carte avant de choisir une table. L’incertitude sur les prix, l’ambiance et les disponibilités constitue un frein supposé. La carte et la réservation doivent donc être accessibles dès l’arrivée, tandis que l’histoire du bistrot accompagne les visiteurs plus curieux.",
+  "palette": {},
+  "signature": "arche",
+  "experience": "Le visiteur touche la couverture portant la mention « Ouvrir la carte » et découvre le menu dans un mouvement de papier déplié, avec un accès direct à la réservation. Ce même geste ouvre les chapitres de l’histoire et les détails pratiques, sans animation obligatoire ni obstacle à la lecture.",
+  "identite": {
+   "nom": "Chez Augustine",
+   "nom_court": "Chez Augustine",
+   "action": {
+    "texte": "Réserver une table",
+    "lien": "infos-reservation.html"
+   },
+   "maquette": true,
+   "bouton": "volet"
+  }
+ },
+ "blocs": {
+  "index.html": {
+   "file": "index.html",
+   "titre": "Chez Augustine — Petit bistrot à Paris 14e",
+   "description": "Découvrez Chez Augustine, petit bistrot parisien dans le 14e arrondissement. Feuilletez la carte, découvrez le quartier et préparez votre réservation.",
+   "sections": [
+    {
+     "type": "ouverture",
+     "forme": "partage",
+     "titre": "À table chez Augustine",
+     "texte": "Un petit bistrot parisien pour déjeuner dans le 14e, entre voisins ou de passage.",
+     "actions": [
+      {
+       "texte": "Ouvrir la carte",
+       "lien": "carte.html"
+      },
+      {
+       "texte": "Réserver une table",
+       "lien": "infos-reservation.html"
+      }
+     ],
+     "photos": [
+      {
+       "photo": "table-fenetre",
+       "nom": "Une table dressée près de la fenêtre",
+       "lien": "carte.html"
+      }
+     ],
+     "piece": {
+      "place": "bloc",
+      "code": "import { motion, useReducedMotion } from 'motion/react';\nexport default function Piece({x}) {\n const quiet=useReducedMotion();\n const p=x.photos?.[0];\n return <section className='aug-seuil' style={{color:x.encre,background:x.base}}>\n <div className='aug-invitation'>\n <h1 style={{color:x.accent}}>{x.titre}</h1>\n {x.textes?.map((t,i)=><p key={i}>{t}</p>)}\n <div className='aug-choix'>{x.liens?.map((a,i)=><a key={i} href={a.href} style={i===0?{background:x.accent,color:x.surAccent}:{color:x.accent}}>{a.texte}</a>)}</div>\n </div>\n {p&&<div className='aug-arche'><motion.img src={p.src} alt={p.alt||''} width={p.largeur} height={p.hauteur} initial={quiet?false:{scale:1.045}} animate={{scale:1}} transition={{duration:1.2,ease:[.22,1,.36,1]}} /></div>}\n </section>;\n}",
+      "css": ".aug-seuil{max-width:1500px;margin:auto;display:grid;grid-template-columns:1fr .92fr;align-items:center;gap:5vw;padding:clamp(32px,5vw,86px) 7vw 7vw}.aug-invitation h1{font-size:clamp(4rem,7.6vw,8.2rem);line-height:.98;letter-spacing:-.045em;font-weight:400;margin:0;max-width:9ch;text-wrap:balance}.aug-invitation p{font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.55;max-width:33ch;margin:2rem 0}.aug-arche{overflow:hidden;border-radius:50% 50% 2px 2px / 34% 34% 2px 2px;aspect-ratio: .76}.aug-arche img{display:block;width:100%;height:100%;object-fit:cover}.aug-choix{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.aug-choix a{padding:15px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;border-radius:2px}.aug-choix a+a{text-decoration:underline;text-underline-offset:6px}.aug-choix a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.aug-choix a:hover{text-decoration:underline;text-underline-offset:5px}@media(max-width:760px){.aug-seuil{grid-template-columns:1fr;padding:36px 6vw 48px;gap:36px}.aug-invitation h1{font-size:clamp(3.4rem,13.5vw,5.8rem)}.aug-invitation p{margin:20px 0}.aug-arche{aspect-ratio:.92}.aug-choix{gap:4px}.aug-choix a{padding:14px 12px;font-size:.95rem}}"
+     }
+    },
+    {
+     "type": "cartes",
+     "titre": "On se retrouve pour déjeuner ?",
+     "texte": "Un coup d’œil à la carte, puis une date à choisir.",
+     "elements": [
+      {
+       "titre": "Avant de choisir",
+       "texte": "Feuilletez un exemple de carte de bistrot. Les plats et les prix réels restent à confirmer.",
+       "photo": "couvert",
+       "action": {
+        "texte": "Consulter la carte",
+        "lien": "carte.html"
+       }
+      },
+      {
+       "titre": "Pour se retrouver",
+       "texte": "Vous avez déjà une date en tête ? Préparez votre demande de réservation.",
+       "photo": "service",
+       "action": {
+        "texte": "Choisir une date",
+        "lien": "infos-reservation.html"
+       }
+      }
+     ]
+    },
+    {
+     "type": "texte_photo",
+     "titre": "La carte, s’il vous plaît",
+     "texte": "Des entrées aux desserts, la carte se lit comme un feuillet posé sur la table.",
+     "photo": "carte-papier",
+     "action": {
+      "texte": "Ouvrir la carte",
+      "lien": "carte.html"
+     },
+     "piece": {
+      "place": "bloc",
+      "code": "import FoldText from 'react-bits/FoldText';\nimport {motion,useReducedMotion} from 'motion/react';\nexport default function Piece({x}){\n const quiet=useReducedMotion(); const a=x.liens?.[0]; const p=x.photos?.[0];\n return <section className='aug-feuillet' style={{background:x.base,color:x.encre}}>\n {p&&<img src={p.src} alt={p.alt||''} loading='lazy'/>}\n <motion.div className='aug-papier' style={{background:x.base,color:x.accent,transformOrigin:'left center'}} initial={quiet?false:{rotateY:-12}} whileInView={{rotateY:0}} viewport={{once:true,amount:.3}} transition={{duration:.65}}>\n <h2>{quiet?x.titre:<FoldText text={x.titre} foldStyle='paper' splitBy='char' hinge='top' trigger='scroll' foldAngle={70} duration={.55} stagger={.022} creaseShading={.24} fontSize='clamp(2rem,4.2vw,4.8rem)' fontWeight={400} color={x.accent}/>}</h2>\n {x.textes?.map((t,i)=><p key={i} style={{color:x.encre}}>{t}</p>)}\n {a&&<a href={a.href} style={{background:x.accent,color:x.surAccent}}>{a.texte}</a>}\n </motion.div></section>;\n}",
+      "css": ".aug-feuillet{position:relative;display:grid;place-items:center;isolation:isolate;min-height:650px;padding:9vw 6vw;perspective:1400px}.aug-feuillet>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.aug-papier{position:relative;text-align:center;width:min(100%,600px);padding:clamp(32px,5vw,76px);box-shadow:0 18px 48px #29160c2b}.aug-papier:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 47%,#301e1008 49.8%,#301e1018 50%,#ffffff1c 50.3%,transparent 53%)}.aug-papier h2{font-weight:400;line-height:1.1;font-size:clamp(2rem,4.2vw,4.8rem);margin:0}.aug-papier p{max-width:31ch;margin:26px auto;line-height:1.6}.aug-papier a{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:14px 26px;text-decoration:none}.aug-papier a:hover{text-decoration:underline;text-underline-offset:5px}.aug-papier a:focus-visible{outline:3px solid currentColor;outline-offset:5px}@media(max-width:650px){.aug-feuillet{min-height:500px}.aug-papier{padding:40px 22px}}"
+     }
+    },
+    {
+     "type": "galerie",
+     "titre": "Un après-midi au bistrot",
+     "photos": [
+      {
+       "photo": "zinc",
+       "legende": "Le bruit des verres sur le zinc"
+      },
+      {
+       "photo": "chaises",
+       "legende": "Une chaise que l’on rapproche"
+      },
+      {
+       "photo": "quartier",
+       "legende": "La rue, entre deux conversations"
+      },
+      {
+       "photo": "carnet",
+       "legende": "Un prochain déjeuner à noter"
+      }
+     ]
+    },
+    {
+     "type": "manifeste",
+     "titre": "Un petit bistrot parisien dans le 14e",
+     "texte": "[Lire notre histoire](notre-histoire.html)"
+    },
+    {
+     "type": "appel",
+     "titre": "On vous garde une place ?",
+     "texte": "Indiquez la date souhaitée et le nombre de personnes. Votre table reste à confirmer.",
+     "action": {
+      "texte": "Réserver une table",
+      "lien": "infos-reservation.html"
+     }
+    }
+   ]
+  },
+  "carte.html": {
+   "file": "carte.html",
+   "titre": "La carte — Chez Augustine, Paris 14e",
+   "description": "Feuilletez une carte de bistrot présentée à titre d’exemple. Les plats et les tarifs de Chez Augustine restent à confirmer avant votre visite.",
+   "sections": [
+    {
+     "type": "entete",
+     "titre": "La carte",
+     "texte": "Cette carte est un exemple de présentation. Les plats et les prix de Chez Augustine ne sont pas encore communiqués.",
+     "biblio": [
+      "ghost-fibers"
+     ]
+    },
+    {
+     "type": "tableau",
+     "titre": "Un déjeuner au bistrot",
+     "texte": "Exemples de plats uniquement. Les tirets indiquent les prix non communiqués.",
+     "colonnes": [
+      "Au fil du repas",
+      "Exemple de plat",
+      "Prix"
+     ],
+     "lignes": [
+      [
+       "Entrées",
+       "Poireaux vinaigrette",
+       "—"
+      ],
+      [
+       "Entrées",
+       "Œufs mayonnaise",
+       "—"
+      ],
+      [
+       "Entrées",
+       "Terrine et cornichons",
+       "—"
+      ],
+      [
+       "Plats",
+       "Paleron de bœuf aux carottes",
+       "—"
+      ],
+      [
+       "Plats",
+       "Filet de truite, pommes vapeur",
+       "—"
+      ],
+      [
+       "Plats",
+       "Lentilles et champignons rôtis",
+       "—"
+      ],
+      [
+       "Desserts",
+       "Île flottante",
+       "—"
+      ],
+      [
+       "Desserts",
+       "Mousse au chocolat",
+       "—"
+      ],
+      [
+       "Desserts",
+       "Tarte aux pommes",
+       "—"
+      ],
+      [
+       "Boissons",
+       "Eau gazeuse",
+       "—"
+      ],
+      [
+       "Boissons",
+       "Café",
+       "—"
+      ],
+      [
+       "Boissons",
+       "Infusion",
+       "—"
+      ]
+     ],
+     "piece": {
+      "place": "bloc",
+      "code": "import {motion,useReducedMotion} from 'motion/react';\nexport default function Piece({x}){\n const quiet=useReducedMotion(); const rows=x.lignes||[];\n const groups=Array.from(new Set<string>(rows.map(r=>r[0])));\n const pages=[groups.slice(0,2),groups.slice(2)];\n return <section className='aug-carte' style={{background:x.base,color:x.encre}}>\n <h2 style={{color:x.accent}}>{x.titre}</h2>\n {x.textes?.map((t,i)=><p key={i}>{t}</p>)}\n <div className='aug-livre'>\n {pages.map((page,i)=><motion.div key={i} className='aug-page' style={{transformOrigin:i?'left center':'right center',backgroundColor:x.base}} initial={quiet||x.etroit?false:{rotateY:i?-35:35}} animate={{rotateY:0}} transition={{duration:.72,ease:[.22,1,.36,1]}}>\n {page.map(g=><section key={g} className='aug-rubrique'>\n <h3 style={{color:x.accent}}>{g}</h3>\n <dl>{rows.filter(r=>r[0]===g).map((r,j)=><div key={j}><dt>{r[1]}</dt><dd><span className='sr-only'>{x.colonnes?.[2]} : </span>{r[2]}</dd></div>)}</dl>\n </section>)}\n </motion.div>)}\n </div></section>;\n}",
+      "css": ".aug-carte{padding:32px 6vw clamp(64px,9vw,140px);text-align:center}.aug-carte>h2{font-size:clamp(2.4rem,5vw,5.2rem);line-height:1.06;font-weight:400;margin:0 0 16px}.aug-carte>p{max-width:56ch;line-height:1.6;margin:0 auto 42px}.aug-livre{max-width:1150px;margin:auto;display:grid;grid-template-columns:1fr 1fr;perspective:1700px;box-shadow:0 24px 64px #29190d14,0 2px 5px #29190d12;text-align:left}.aug-page{padding:clamp(36px,5vw,76px) clamp(24px,4vw,60px);min-width:0;background-image:linear-gradient(270deg,#38210c0f,transparent 7%)}.aug-page+.aug-page{background-image:linear-gradient(90deg,#38210c16,transparent 7%);border-left:1px solid #38210c20}.aug-rubrique+.aug-rubrique{margin-top:56px}.aug-rubrique h3{font-size:clamp(2rem,3.4vw,3.5rem);line-height:1.15;font-weight:400;margin:0 0 22px}.aug-rubrique dl{margin:0}.aug-rubrique dl>div{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:baseline;padding:12px 0;line-height:1.45}.aug-rubrique dt,.aug-rubrique dd{margin:0;font-weight:400}.aug-rubrique dd{font-variant-numeric:tabular-nums;text-align:right}@media(max-width:760px){.aug-carte{padding:24px 5vw 70px}.aug-livre{display:block}.aug-page,.aug-page+.aug-page{padding:34px 24px;background-image:none;border:0}.aug-page+.aug-page{padding-top:10px}.aug-rubrique+.aug-rubrique{margin-top:44px}.aug-rubrique dl>div{gap:12px}}"
+     }
+    },
+    {
+     "type": "questions",
+     "titre": "Avant de commander",
+     "elements": [
+      {
+       "question": "Ces plats sont-ils servis aujourd’hui ?",
+       "reponse": "Ce sont des exemples pour la maquette. La carte réelle et ses tarifs restent à confirmer auprès du bistrot."
+      },
+      {
+       "question": "Comment signaler une allergie ?",
+       "reponse": "Précisez votre allergie dans votre demande de réservation. Vérifiez ensuite la composition des plats auprès du bistrot avant de commander."
+      }
+     ]
+    },
+    {
+     "type": "appel",
+     "titre": "Une date pour déjeuner ?",
+     "texte": "Précisez le jour et le nombre de convives dans votre demande.",
+     "action": {
+      "texte": "Demander une table",
+      "lien": "infos-reservation.html"
+     }
+    }
+   ]
+  },
+  "notre-histoire.html": {
+   "file": "notre-histoire.html",
+   "titre": "Notre histoire — Chez Augustine dans le 14e",
+   "description": "Découvrez l’esprit de Chez Augustine à travers une promenade dans le 14e arrondissement de Paris, de la rue à la table du bistrot.",
+   "sections": [
+    {
+     "type": "entete",
+     "titre": "Notre histoire",
+     "texte": "Pour raconter Chez Augustine, commençons dehors, dans les rues du 14e arrondissement de Paris.",
+     "photo": "quartier"
+    },
+    {
+     "type": "chapitres",
+     "elements": [
+      {
+       "ancre": "quartier",
+       "titre": "Une adresse dans le 14e",
+       "texte": "On peut traverser Paris pour retrouver quelqu’un. On peut aussi descendre de chez soi et se donner rendez-vous dans le quartier. Chez Augustine, on aime cette deuxième idée.",
+       "photo": "chaises"
+      },
+      {
+       "ancre": "zinc",
+       "titre": "Le temps d’un bonjour",
+       "texte": "Le zinc a une place à part dans les bistrots parisiens. On y échange quelques mots, parfois avant même de retirer son manteau. C’est souvent là que le déjeuner commence.",
+       "photo": "zinc"
+      },
+      {
+       "ancre": "table",
+       "titre": "La carafe passe de main en main",
+       "texte": "On remplit le verre d’en face avant le sien. On rapproche une chaise pour mieux entendre. Voilà les petits gestes qu’on aime retrouver autour d’une table.",
+       "photo": "service"
+      }
+     ]
+    },
+    {
+     "type": "manifeste",
+     "titre": "Chez Augustine, dans le 14e",
+     "biblio": [
+      "fold-text"
+     ]
+    },
+    {
+     "type": "texte_photo",
+     "titre": "Le déjeuner continue",
+     "texte": "La carte est encore ouverte, mais la conversation a déjà changé de sujet. On hésite entre un dessert et quelques minutes de plus à table.",
+     "photo": "table-fenetre",
+     "action": {
+      "texte": "Feuilleter la carte",
+      "lien": "carte.html"
+     }
+    },
+    {
+     "type": "appel",
+     "titre": "Votre prochain rendez-vous",
+     "texte": "Pour retrouver quelqu’un dans le 14e, commencez par choisir une date.",
+     "action": {
+      "texte": "Réserver une table",
+      "lien": "infos-reservation.html"
+     }
+    }
+   ]
+  },
+  "infos-reservation.html": {
+   "file": "infos-reservation.html",
+   "titre": "Infos et réservation · Chez Augustine",
+   "description": "Préparez votre demande de table chez Augustine, petit bistrot parisien du 14e, avec les informations utiles avant votre venue.",
+   "sections": [
+    {
+     "type": "entete",
+     "titre": "On vous garde une place",
+     "texte": "Retrouvez les informations utiles avant de venir chez Augustine, puis envoyez une demande de table selon votre envie."
+    },
+    {
+     "type": "texte_photo",
+     "titre": "Le carnet posé près du zinc",
+     "texte": "Notez la date, l’heure et le nombre de convives souhaités. Cette demande permet à l’équipe de vous répondre au mieux.\n\nElle ne vaut pas confirmation de table.",
+     "photo": "carnet",
+     "action": {
+      "texte": "Voir la carte",
+      "lien": "carte.html"
+     }
+    },
+    {
+     "type": "formulaire",
+     "titre": "Demander une table",
+     "texte": "Indiquez votre souhait de réservation et vos coordonnées. L’équipe reviendra vers vous après vérification.",
+     "champs": [
+      "date souhaitée",
+      "heure souhaitée",
+      "nombre de convives",
+      "nom",
+      "email",
+      "telephone",
+      "message"
+     ],
+     "bouton": "Envoyer ma demande"
+    },
+    {
+     "type": "questions",
+     "titre": "Avant d’envoyer votre demande",
+     "elements": [
+      {
+       "question": "La demande confirme-t-elle une table ?",
+       "reponse": "Non. Elle est étudiée par l’équipe et ne présente aucun créneau comme disponible."
+      },
+      {
+       "question": "Que faut-il préciser ?",
+       "reponse": "La date souhaitée, l’heure, le nombre de convives et un moyen de vous répondre."
+      },
+      {
+       "question": "Puis-je consulter la carte avant de réserver ?",
+       "reponse": "Oui. [Voir la carte](carte.html) pour découvrir le déjeuner avant d’envoyer votre demande."
+      }
+     ]
+    },
+    {
+     "type": "etapes",
+     "titre": "Votre demande en trois temps",
+     "elements": [
+      {
+       "titre": "Vous choisissez",
+       "texte": "Vous indiquez une date, une heure et le nombre de convives."
+      },
+      {
+       "titre": "Vous laissez vos coordonnées",
+       "texte": "L’équipe dispose de vos informations pour vous répondre."
+      },
+      {
+       "titre": "La demande est étudiée",
+       "texte": "Aucun créneau n’est annoncé disponible avant la réponse de l’équipe."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "photos": [
+  "images/table-fenetre.svg (850 x 1280) : Intimate Parisian bistro table beside a tall window, two empty wine glasses, folded white linen napkins, worn dark wooden tabletop, soft late afternoon daylight, authentic editorial film photography, no readable signage [banque Pixabay : Sklorg (Pixabay)]",
+  "images/carte-papier.svg (1280 x 908) : Overhead editorial still life of a blank folded textured paper menu on a vintage wooden French cafe table, silver fork, soft late afternoon window light, muted natural colors [banque Pixabay : ChrisFiedler (Pixabay)]",
+  "images/zinc.svg (1280 x 855) : Close detail of a traditional French bistro brushed zinc counter with stacked water glasses and soft window reflections, warm late afternoon natural light, analog editorial photography [banque Pixabay : jrydertr (Pixabay)]",
+  "images/couvert.svg (1280 x 853) : Close up of vintage silver cutlery on a folded white linen napkin beside a burgundy rimmed ceramic plate, dark wooden table, soft late afternoon daylight, shallow depth of field [banque Pixabay : TerriC (Pixabay)]",
+  "images/service.svg (1102 x 1280) : Cropped anonymous hands pouring water from a clear glass carafe into a tumbler at a French cafe table, gentle afternoon window light, candid editorial photography, no face [banque Pixabay : BreakDownPictures (Pixabay)]",
+  "images/quartier.svg (1280 x 853) : Quiet residential street in the 14th arrondissement of Paris near Montparnasse, limestone facades, trees and parked bicycles, soft late afternoon daylight, authentic neighborhood street photography, no prominent storefront [banque Pixabay : SSidde (Pixabay)]",
+  "images/chaises.svg (854 x 1280) : Close detail of traditional woven burgundy and beige Parisian cafe chairs in soft afternoon sunlight, atmospheric analog photography, tightly cropped composition [banque Pixabay : Marvols (Pixabay)]",
+  "images/carnet.svg (1280 x 837) : Open blank paper reservation notebook with a dark fountain pen on a worn wooden cafe counter, soft late afternoon natural light, understated editorial still life, no writing [banque Pixabay : freephotocc (Pixabay)]"
+ ],
+ "articles": [],
+ "pieces": {
+  "sur-mesure-e534d14959": "38bfd958ea07507d",
+  "sur-mesure-f5bec46072": "57edd9317f92b493",
+  "sur-mesure-f2282408f6": "774fb00565157575"
+ },
+ "pages": {
+  "index.html": "9ca4813077c71745",
+  "carte.html": "7a629d9f6660c50b",
+  "notre-histoire.html": "2e7e01434594e279",
+  "infos-reservation.html": "c002036e46712798"
+ }
+}

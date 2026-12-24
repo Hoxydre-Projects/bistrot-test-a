@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Préparez votre demande de table chez Augustine, petit bistrot parisien du 14e, avec les informations utiles avant votre venue.">
+<title>Infos et réservation · Chez Augustine</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="kit.js" defer></script>
+<link rel="stylesheet" href="biblio/bouton-volet.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html">Chez Augustine</a>
+<nav aria-label="Principal"><ul class="menu">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="carte.html">La carte</a></li>
+<li><a href="notre-histoire.html">Notre histoire</a></li>
+</ul></nav>
+<div class="header-actions"><a class="btn" href="infos-reservation.html">Réserver une table</a></div>
+</div>
+</header>
+<main>
+<section class="page-head"><div class="wrap"><h1>On vous garde une place</h1><p class="lede">Retrouvez les informations utiles avant de venir chez Augustine, puis envoyez une demande de table selon votre envie.</p></div></section>
+
+<section class="section"><div class="wrap">
+<div class="split"><figure><img src="images/carnet.svg" alt="Carnet" width="1280" height="837" loading="lazy"></figure><div><h2>Le carnet posé près du zinc</h2><p>Notez la date, l’heure et le nombre de convives souhaités. Cette demande permet à l’équipe de vous répondre au mieux.</p><p>Elle ne vaut pas confirmation de table.</p><a class="btn" href="carte.html">Voir la carte</a></div></div>
+</div></section>
+
+<section class="section alt"><div class="wrap duo-form"><div><h2>Demander une table</h2><p>Indiquez votre souhait de réservation et vos coordonnées. L’équipe reviendra vers vous après vérification.</p></div>
+<form class="form" data-envoi="__API_URL__/api/contact">
+<div class="paire"><label>Date souhaitée<input type="date" name="date"></label><label>Heure souhaitée<input type="text" name="heure_souhaitee"></label></div>
+<div class="paire"><label>Nombre de convives<input type="text" name="nombre_de_convives"></label><label>Nom<input type="text" name="name" autocomplete="name" required></label></div>
+<div class="paire"><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Téléphone<input type="tel" name="telephone" autocomplete="tel"></label></div>
+<label>Message<textarea name="message"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Envoyer ma demande</button>
+</form>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Avant d’envoyer votre demande</h2></div>
+<div class="questions"><details><summary>La demande confirme-t-elle une table ?</summary><p>Non. Elle est étudiée par l’équipe et ne présente aucun créneau comme disponible.</p></details><details><summary>Que faut-il préciser ?</summary><p>La date souhaitée, l’heure, le nombre de convives et un moyen de vous répondre.</p></details><details><summary>Puis-je consulter la carte avant de réserver ?</summary><p>Oui. <a href="carte.html">Voir la carte</a> pour découvrir le déjeuner avant d’envoyer votre demande.</p></details></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+<div class="section-head"><h2>Votre demande en trois temps</h2></div>
+<ol class="steps"><li><h3>Vous choisissez</h3><p>Vous indiquez une date, une heure et le nombre de convives.</p></li><li><h3>Vous laissez vos coordonnées</h3><p>L’équipe dispose de vos informations pour vous répondre.</p></li><li><h3>La demande est étudiée</h3><p>Aucun créneau n’est annoncé disponible avant la réponse de l’équipe.</p></li></ol>
+</div></section>
+</main>
+<footer class="site-footer nuit"><div class="wrap">
+<p class="brand">Chez Augustine</p>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="notre-histoire.html">Notre histoire</a></li><li><a href="infos-reservation.html">Infos et réservation</a></li></ul><ul><li><a href="https://pixabay.com">Photos : Pixabay</a></li></ul>
+</div></footer>
+</body>
+</html>
