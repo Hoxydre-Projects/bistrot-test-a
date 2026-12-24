@@ -51,7 +51,7 @@
    "sections": [
     {
      "type": "ouverture",
-     "forme": "partage",
+     "forme": "texte",
      "titre": "À table chez Augustine",
      "texte": "Un petit bistrot parisien pour déjeuner dans le 14e, entre voisins ou de passage.",
      "actions": [
@@ -64,13 +64,7 @@
        "lien": "infos-reservation.html"
       }
      ],
-     "photos": [
-      {
-       "photo": "table-fenetre",
-       "nom": "Une table dressée près de la fenêtre",
-       "lien": "carte.html"
-      }
-     ],
+     "photos": [],
      "piece": null
     },
     {
@@ -114,6 +108,10 @@
      "titre": "Un après-midi au bistrot",
      "photos": [
       {
+       "photo": "table-fenetre",
+       "legende": "Une table dressée près de la fenêtre"
+      },
+      {
        "photo": "zinc",
        "legende": "Le bruit des verres sur le zinc"
       },
@@ -130,11 +128,9 @@
        "legende": "Un prochain déjeuner à noter"
       }
      ],
-     "piece": {
-      "place": "bloc",
-      "code": "export default function Piece({x}) {\n return <section className='aug-album' style={{background:x.base,color:x.encre}}>\n <h2 style={{color:x.accent}}>{x.titre}</h2>\n <div className='aug-tirages'>\n {x.photos?.map((p,i)=><figure key={i}>\n <img src={p.src} alt={p.alt||p.legende||''} width={p.largeur} height={p.hauteur} loading='lazy'/>\n {p.legende&&<figcaption>{p.legende}</figcaption>}\n </figure>)}\n </div>\n </section>;\n}",
-      "css": ".aug-album{max-width:1320px;margin:auto;padding:clamp(48px,7vw,100px) 6vw}.aug-album h2{font-size:clamp(2.2rem,4.5vw,4.8rem);font-weight:400;line-height:1.1;margin:0 0 36px}.aug-tirages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.aug-tirages figure{margin:0;min-width:0}.aug-tirages img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.aug-tirages figcaption{margin-top:12px;font-size:1rem;line-height:1.5}@media(max-width:760px){.aug-tirages{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.aug-tirages figcaption{font-size:.95rem}}@media(max-width:440px){.aug-tirages{grid-template-columns:1fr}}"
-     }
+     "piece": null,
+     "biblio": [],
+     "effet": ""
     },
     {
      "type": "lignes",
@@ -414,11 +410,9 @@
   "images/carnet.svg (1280 x 837) : Open blank paper reservation notebook with a dark fountain pen on a worn wooden cafe counter, soft late afternoon natural light, understated editorial still life, no writing [banque Pixabay : freephotocc (Pixabay)]"
  ],
  "articles": [],
- "pieces": {
-  "sur-mesure-d8d3143f8c": "1c8549f99d9e2284"
- },
+ "pieces": {},
  "pages": {
-  "index.html": "62a6d8a1d9bf8155",
+  "index.html": "0af9036b3317eada",
   "carte.html": "b2376a7216bcf6b3",
   "notre-histoire.html": "6c478eca6889503e",
   "infos-reservation.html": "c002036e46712798"
