@@ -93,11 +93,12 @@
      "type": "texte_photo",
      "titre": "Un petit bistrot parisien dans le 14e",
      "texte": "De la rue à la table, l’esprit de Chez Augustine.",
-     "photo": "table-fenetre",
+     "photo": "carnet",
      "action": {
       "texte": "Lire notre histoire",
       "lien": "notre-histoire.html"
-     }
+     },
+     "piece": null
     },
     {
      "type": "appel",
@@ -195,7 +196,7 @@
      "type": "entete",
      "titre": "Notre histoire",
      "texte": "Pour raconter Chez Augustine, commençons par une table, dans le 14e arrondissement de Paris.",
-     "photo": "table-fenetre"
+     "photo": ""
     },
     {
      "type": "chapitres",
@@ -226,16 +227,6 @@
      "biblio": []
     },
     {
-     "type": "texte_photo",
-     "titre": "Le déjeuner continue",
-     "texte": "La carte est encore ouverte, mais la conversation a déjà changé de sujet. On hésite entre un dessert et quelques minutes de plus à table.",
-     "photo": "table-fenetre",
-     "action": {
-      "texte": "Feuilleter la carte",
-      "lien": "carte.html"
-     }
-    },
-    {
      "type": "appel",
      "titre": "Votre prochain rendez-vous",
      "texte": "Pour retrouver quelqu’un dans le 14e, commencez par choisir une date.",
@@ -254,7 +245,25 @@
     {
      "type": "entete",
      "titre": "On vous garde une place",
-     "texte": "Retrouvez les informations utiles avant de venir chez Augustine, puis envoyez une demande de table selon votre envie."
+     "texte": "Préparez votre venue et envoyez une demande de table. L'adresse exacte et les horaires restent à communiquer."
+    },
+    {
+     "type": "lignes",
+     "titre": "Infos pratiques",
+     "elements": [
+      {
+       "titre": "Adresse",
+       "texte": "Dans le 14e. L'adresse exacte reste à communiquer."
+      },
+      {
+       "titre": "Horaires",
+       "texte": "Pas encore communiqués."
+      },
+      {
+       "titre": "Téléphone",
+       "texte": "Pas encore communiqué."
+      }
+     ]
     },
     {
      "type": "texte_photo",
@@ -333,9 +342,9 @@
  "articles": [],
  "pieces": {},
  "pages": {
-  "index.html": "97144b7670fa7d74",
+  "index.html": "dabdf96fbe9c55fb",
   "carte.html": "27fbaec34a5c15ac",
-  "notre-histoire.html": "ca328a6185ef2f7a",
-  "infos-reservation.html": "c002036e46712798"
+  "notre-histoire.html": "798db837669e1c44",
+  "infos-reservation.html": "8d03a80ee16ef44b"
  }
 }
