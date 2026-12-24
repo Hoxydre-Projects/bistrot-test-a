@@ -51,7 +51,7 @@
    "sections": [
     {
      "type": "ouverture",
-     "forme": "texte",
+     "forme": "ouvre",
      "titre": "À table chez Augustine",
      "texte": "Un petit bistrot parisien pour déjeuner dans le 14e, entre voisins ou de passage.",
      "actions": [
@@ -64,39 +64,20 @@
        "lien": "infos-reservation.html"
       }
      ],
-     "photos": [],
-     "piece": null
-    },
-    {
-     "type": "cartes",
-     "titre": "On se retrouve pour déjeuner ?",
-     "texte": "Un coup d’œil à la carte, puis une date à choisir.",
-     "elements": [
+     "photos": [
       {
-       "titre": "Avant de choisir",
-       "texte": "Feuilletez un exemple de carte de bistrot. Les plats et les prix réels restent à confirmer.",
-       "photo": "couvert",
-       "action": {
-        "texte": "Consulter la carte",
-        "lien": "carte.html"
-       }
-      },
-      {
-       "titre": "Pour se retrouver",
-       "texte": "Vous avez déjà une date en tête ? Préparez votre demande de réservation.",
-       "photo": "service",
-       "action": {
-        "texte": "Choisir une date",
-        "lien": "infos-reservation.html"
-       }
+       "photo": "zinc",
+       "nom": "Pousser la porte",
+       "lien": "carte.html"
       }
-     ]
+     ],
+     "piece": null
     },
     {
      "type": "texte_photo",
      "titre": "La carte, s’il vous plaît",
-     "texte": "Des entrées aux desserts, la carte se lit comme un feuillet posé sur la table.",
-     "photo": "carte-papier",
+     "texte": "Exemples en attendant la vraie carte : poireaux vinaigrette, paleron de bœuf aux carottes, île flottante.",
+     "photo": "couvert",
      "action": {
       "texte": "Ouvrir la carte",
       "lien": "carte.html"
@@ -104,46 +85,21 @@
      "piece": null
     },
     {
-     "type": "galerie",
-     "titre": "Un après-midi au bistrot",
-     "photos": [
-      {
-       "photo": "table-fenetre",
-       "legende": "Une table dressée près de la fenêtre"
-      },
-      {
-       "photo": "zinc",
-       "legende": "Le bruit des verres sur le zinc"
-      },
-      {
-       "photo": "chaises",
-       "legende": "Une chaise que l’on rapproche"
-      },
-      {
-       "photo": "quartier",
-       "legende": "La rue, entre deux conversations"
-      },
-      {
-       "photo": "carnet",
-       "legende": "Un prochain déjeuner à noter"
-      }
-     ],
-     "piece": null,
-     "biblio": [],
-     "effet": ""
+     "type": "manifeste",
+     "titre": "Entre voisins ou de passage",
+     "biblio": [
+      "scroll-reveal"
+     ]
     },
     {
-     "type": "lignes",
+     "type": "texte_photo",
      "titre": "Un petit bistrot parisien dans le 14e",
-     "elements": [
-      {
-       "titre": "Notre histoire",
-       "action": {
-        "texte": "Lire notre histoire",
-        "lien": "notre-histoire.html"
-       }
-      }
-     ]
+     "texte": "De la rue à la table, l’esprit de Chez Augustine.",
+     "photo": "table-fenetre",
+     "action": {
+      "texte": "Lire notre histoire",
+      "lien": "notre-histoire.html"
+     }
     },
     {
      "type": "appel",
@@ -165,80 +121,47 @@
      "type": "entete",
      "titre": "La carte",
      "texte": "Cette carte est un exemple de présentation. Les plats et les prix de Chez Augustine ne sont pas encore communiqués.",
-     "biblio": []
+     "biblio": [],
+     "photo": "couvert"
     },
     {
-     "type": "tableau",
+     "type": "cartes",
      "titre": "Un déjeuner au bistrot",
-     "texte": "Exemples de plats uniquement. Les tirets indiquent les prix non communiqués.",
-     "colonnes": [
-      "Au fil du repas",
-      "Exemple de plat",
-      "Prix"
-     ],
-     "lignes": [
-      [
-       "Entrées",
-       "Poireaux vinaigrette",
-       "—"
-      ],
-      [
-       "Entrées",
-       "Œufs mayonnaise",
-       "—"
-      ],
-      [
-       "Entrées",
-       "Terrine et cornichons",
-       "—"
-      ],
-      [
-       "Plats",
-       "Paleron de bœuf aux carottes",
-       "—"
-      ],
-      [
-       "Plats",
-       "Filet de truite, pommes vapeur",
-       "—"
-      ],
-      [
-       "Plats",
-       "Lentilles et champignons rôtis",
-       "—"
-      ],
-      [
-       "Desserts",
-       "Île flottante",
-       "—"
-      ],
-      [
-       "Desserts",
-       "Mousse au chocolat",
-       "—"
-      ],
-      [
-       "Desserts",
-       "Tarte aux pommes",
-       "—"
-      ],
-      [
-       "Boissons",
-       "Eau gazeuse",
-       "—"
-      ],
-      [
-       "Boissons",
-       "Café",
-       "—"
-      ],
-      [
-       "Boissons",
-       "Infusion",
-       "—"
-      ]
-     ],
-     "piece": null
+     "texte": "Exemples de plats. Les prix ne sont pas encore communiqués.",
+     "elements": [
+      {
+       "titre": "Entrées",
+       "points": [
+        "Poireaux vinaigrette",
+        "Œufs mayonnaise",
+        "Terrine et cornichons"
+       ]
+      },
+      {
+       "titre": "Plats",
+       "points": [
+        "Paleron de bœuf aux carottes",
+        "Filet de truite et pommes vapeur",
+        "Lentilles et champignons rôtis"
+       ]
+      },
+      {
+       "titre": "Desserts",
+       "points": [
+        "Île flottante",
+        "Mousse au chocolat",
+        "Tarte aux pommes"
+       ]
+      },
+      {
+       "titre": "Boissons",
+       "points": [
+        "Eau gazeuse",
+        "Café",
+        "Infusion"
+       ]
+      }
+     ]
     },
     {
      "type": "questions",
@@ -246,7 +169,7 @@
      "elements": [
       {
        "question": "Ces plats sont-ils servis aujourd’hui ?",
-       "reponse": "Ce sont des exemples pour la maquette. La carte réelle et ses tarifs restent à confirmer auprès du bistrot."
+       "reponse": "Ce sont des exemples. La carte du jour et ses tarifs restent à confirmer auprès du bistrot."
       },
       {
        "question": "Comment signaler une allergie ?",
@@ -273,8 +196,8 @@
     {
      "type": "entete",
      "titre": "Notre histoire",
-     "texte": "Pour raconter Chez Augustine, commençons dehors, dans les rues du 14e arrondissement de Paris.",
-     "photo": "quartier"
+     "texte": "Pour raconter Chez Augustine, commençons par une table, dans le 14e arrondissement de Paris.",
+     "photo": "table-fenetre"
     },
     {
      "type": "chapitres",
@@ -283,7 +206,7 @@
        "ancre": "quartier",
        "titre": "Une adresse dans le 14e",
        "texte": "On peut traverser Paris pour retrouver quelqu’un. On peut aussi descendre de chez soi et se donner rendez-vous dans le quartier. Chez Augustine, on aime cette deuxième idée.",
-       "photo": "chaises"
+       "photo": "couvert"
       },
       {
        "ancre": "zinc",
@@ -293,9 +216,9 @@
       },
       {
        "ancre": "table",
-       "titre": "La carafe passe de main en main",
-       "texte": "On remplit le verre d’en face avant le sien. On rapproche une chaise pour mieux entendre. Voilà les petits gestes qu’on aime retrouver autour d’une table.",
-       "photo": "service"
+       "titre": "On reste encore un peu",
+       "texte": "On remplit le verre d’en face avant le sien. On rapproche une chaise pour mieux entendre.",
+       "photo": "carnet"
       }
      ]
     },
@@ -412,9 +335,9 @@
  "articles": [],
  "pieces": {},
  "pages": {
-  "index.html": "0af9036b3317eada",
-  "carte.html": "b2376a7216bcf6b3",
-  "notre-histoire.html": "6c478eca6889503e",
+  "index.html": "63009ad035871e71",
+  "carte.html": "27fbaec34a5c15ac",
+  "notre-histoire.html": "ca328a6185ef2f7a",
   "infos-reservation.html": "c002036e46712798"
  }
 }
