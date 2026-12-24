@@ -87,9 +87,7 @@
     {
      "type": "manifeste",
      "titre": "Entre voisins ou de passage",
-     "biblio": [
-      "scroll-reveal"
-     ]
+     "biblio": []
     },
     {
      "type": "texte_photo",
@@ -335,7 +333,7 @@
  "articles": [],
  "pieces": {},
  "pages": {
-  "index.html": "63009ad035871e71",
+  "index.html": "97144b7670fa7d74",
   "carte.html": "27fbaec34a5c15ac",
   "notre-histoire.html": "ca328a6185ef2f7a",
   "infos-reservation.html": "c002036e46712798"
