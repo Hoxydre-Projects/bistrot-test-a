@@ -1,2 +1,0 @@
-Composants des pièces sur mesure :
-React Bits (https://reactbits.dev) : MIT + Commons Clause
